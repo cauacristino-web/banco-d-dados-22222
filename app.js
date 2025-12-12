@@ -4,10 +4,13 @@ require('dotenv').config();
 
 const { produtoRoutes } = require("./src/routes/produtoRoutes");
 const { clienteRoutes } = require("./src/routes/clienteRoutes");
+const cookieParser = require("cookie-parser");
 
 const PORT = process.env.PORT;
 
+
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/", produtoRoutes);
 

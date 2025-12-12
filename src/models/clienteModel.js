@@ -1,3 +1,4 @@
+const { pool } = require("mssql");
 const { sql, getConnection } = require("../config/db");
 
 const clienteModel = {
@@ -180,8 +181,26 @@ const clienteModel = {
             console.error("Erro ao deletar o cliente: ", error);
             throw error;
         }
-    }
+    },
+    busacrEmailOrCPF: async (cpfCliente, emailCliente) => {
+        try {
+            const pool = await getConnection();
 
-};
+            let querySQL = "SELECT * FROM Clientes WHERE cpfCliente = @cpfCliente OR emailCliente = @emailCliente";
+
+            const result = await pool
+                .request()
+                .input("cpfCliente", sql.Char(11), cpfCliente)
+                .input("emailCliente", sql.VarChar(200), emailCliente)
+                .query(querySQL);
+
+            return result.recordset;
+
+        } catch (error) {
+            console.error("erro ao buscar clientes", error);
+            throw error;
+        }
+    }
+}
 
 module.exports = { clienteModel };
